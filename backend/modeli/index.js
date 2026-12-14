@@ -1,4 +1,4 @@
-const { Sequelize } = require('sequelize');
+const { Sequelize, DataTypes } = require('sequelize');
 const podesavanja = require('../baza/konfiguracija').development;
 
 const sequelize = new Sequelize(podesavanja.database, podesavanja.username, podesavanja.password, {
@@ -8,4 +8,9 @@ const sequelize = new Sequelize(podesavanja.database, podesavanja.username, pode
   logging: false
 });
 
-module.exports = { sequelize };
+const Korisnik = require('./korisnik')(sequelize, DataTypes);
+
+module.exports = {
+  sequelize,
+  Korisnik
+};
