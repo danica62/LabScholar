@@ -1,0 +1,8 @@
+const path = require('path');
+
+module.exports = {
+  config: path.resolve('baza', 'konfiguracija.js'),
+  'migrations-path': path.resolve('baza', 'migracije'),
+  'seeders-path': path.resolve('baza', 'seederi'),
+  'models-path': path.resolve('modeli')
+};
