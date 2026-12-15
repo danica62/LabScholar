@@ -1,4 +1,5 @@
-const { Publikacija, TipPublikacije, Korisnik } = require('../modeli');
+const { Publikacija, TipPublikacije, Korisnik, Citiranost, Izvor } = require('../modeli');
+const { proveriPublikaciju } = require('../servisi/pracenjeCitata');
 
 const osnovneVeze = [
   { model: TipPublikacije, as: 'tip', attributes: ['id', 'naziv'] },
@@ -68,7 +69,18 @@ async function vratiSve(req, res) {
 }
 
 async function vratiJednu(req, res) {
-  const publikacija = await Publikacija.findByPk(req.params.id, { include: osnovneVeze });
+  const publikacija = await Publikacija.findByPk(req.params.id, {
+    include: [
+      ...osnovneVeze,
+      {
+        model: Citiranost,
+        as: 'citiranost',
+        attributes: ['id', 'brojCitata', 'datumProvere'],
+        include: [{ model: Izvor, as: 'izvor', attributes: ['id', 'naziv', 'adresa'] }]
+      }
+    ],
+    order: [[{ model: Citiranost, as: 'citiranost' }, 'izvorId', 'ASC']]
+  });
 
   if (!publikacija) {
     return res.status(404).json({ greska: 'Publikacija ne postoji' });
@@ -86,6 +98,9 @@ async function dodaj(req, res) {
   }
 
   const publikacija = await Publikacija.create({ ...podaci, istrazivacId: req.korisnik.id });
+
+  // citiranost nove publikacije se proverava odmah, bez čekanja na automatsku proveru
+  await proveriPublikaciju(publikacija);
 
   res.status(201).json(publikacija);
 }
@@ -108,7 +123,15 @@ async function izmeni(req, res) {
     return res.status(400).json({ greska });
   }
 
+  const doiJePromenjen = podaci.doi !== publikacija.doi;
   await publikacija.update(podaci);
+
+  if (doiJePromenjen) {
+    // citati prikupljeni za stari DOI više ne važe
+    await Citiranost.destroy({ where: { publikacijaId: publikacija.id } });
+    await publikacija.update({ brojCitata: 0, poslednjaProvera: null });
+    await proveriPublikaciju(publikacija);
+  }
 
   res.json(publikacija);
 }
@@ -128,4 +151,24 @@ async function obrisi(req, res) {
   res.json({ poruka: 'Publikacija je obrisana' });
 }
 
-module.exports = { vratiSve, vratiJednu, dodaj, izmeni, obrisi };
+async function osveziCitate(req, res) {
+  const publikacija = await Publikacija.findByPk(req.params.id);
+
+  if (!publikacija) {
+    return res.status(404).json({ greska: 'Publikacija ne postoji' });
+  }
+
+  if (publikacija.istrazivacId !== req.korisnik.id) {
+    return res.status(403).json({ greska: 'Možete da proveravate samo svoje publikacije' });
+  }
+
+  if (!publikacija.doi) {
+    return res.status(400).json({ greska: 'Publikacija nema DOI, pa citiranost ne može da se proveri' });
+  }
+
+  const brojIzvora = await proveriPublikaciju(publikacija);
+
+  res.json({ brojIzvora, brojCitata: publikacija.brojCitata });
+}
+
+module.exports = { vratiSve, vratiJednu, dodaj, izmeni, obrisi, osveziCitate };
