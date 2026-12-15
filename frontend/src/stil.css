@@ -278,6 +278,59 @@ p {
   margin: 16px 0;
 }
 
+.filteri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.filteri .polje {
+  flex: 1;
+  min-width: 130px;
+  margin-bottom: 0;
+}
+
+/* stavka u listi publikacija */
+
+.stavka {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ivica);
+}
+
+.stavka:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.stavka p {
+  margin: 2px 0 0 0;
+}
+
+.stavka-naslov {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stavka-citati {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+}
+
+.stavka-citati strong {
+  font-size: 20px;
+}
+
+.stavka-citati span {
+  font-size: 12px;
+  color: var(--tekst-sporedni);
+}
+
 /* modalni prozor */
 
 .modal-pozadina {

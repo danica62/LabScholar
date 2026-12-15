@@ -14,6 +14,7 @@ function Zaglavlje({ korisnik, naOdjavu }) {
           <NavLink to="/" end>
             Početna
           </NavLink>
+          <NavLink to="/publikacije">Publikacije</NavLink>
         </nav>
 
         {korisnik ? (

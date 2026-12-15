@@ -3,6 +3,7 @@ import { Routes, Route, useNavigate } from 'react-router-dom';
 import api from './api';
 import Zaglavlje from './komponente/Zaglavlje';
 import Pocetna from './stranice/Pocetna';
+import Publikacije from './stranice/Publikacije';
 import Prijava from './stranice/Prijava';
 import Registracija from './stranice/Registracija';
 
@@ -35,6 +36,7 @@ function App() {
       <main className="sadrzaj">
         <Routes>
           <Route path="/" element={<Pocetna />} />
+          <Route path="/publikacije" element={<Publikacije />} />
           <Route path="/prijava" element={<Prijava naPrijavu={prijavi} />} />
           <Route path="/registracija" element={<Registracija />} />
         </Routes>
