@@ -68,6 +68,10 @@ p {
   color: var(--tekst-sporedni);
 }
 
+.razmak-gore {
+  margin-top: 14px;
+}
+
 /* zaglavlje */
 
 .zaglavlje {
@@ -259,6 +263,11 @@ p {
   color: var(--zelena-tamna);
 }
 
+.poruka-napomena {
+  background-color: var(--zuta-svetla);
+  color: #6b5200;
+}
+
 /* okviri i raspored */
 
 .okvir {
@@ -276,6 +285,13 @@ p {
 
 .uzak form {
   margin: 16px 0;
+}
+
+.dve-kolone {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
+  gap: 20px;
 }
 
 .filteri {
@@ -329,6 +345,85 @@ p {
 .stavka-citati span {
   font-size: 12px;
   color: var(--tekst-sporedni);
+}
+
+.oznaka {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--zelena-svetla);
+  color: var(--zelena-tamna);
+}
+
+/* tabele */
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ivica);
+}
+
+.tabela th {
+  font-size: 13px;
+  color: var(--tekst-sporedni);
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela .broj {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela .datum {
+  white-space: nowrap;
+}
+
+.tabela-sitna {
+  margin-bottom: 14px;
+}
+
+.tabela-sitna th,
+.tabela-sitna td {
+  padding: 7px 8px;
+}
+
+/* detalji publikacije */
+
+.naslov-publikacije {
+  margin: 10px 0;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.podaci {
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+
+.podaci th {
+  padding: 5px 24px 5px 0;
+  text-align: left;
+  font-weight: 400;
+  color: var(--tekst-sporedni);
+}
+
+.veliki-broj {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 /* modalni prozor */

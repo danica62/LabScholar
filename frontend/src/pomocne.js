@@ -3,3 +3,10 @@ export const naziviUloga = {
   rukovodilac: 'Rukovodilac',
   istrazivac: 'Istraživač'
 };
+
+export function formatirajDatum(datum) {
+  if (!datum) {
+    return 'nije proveravano';
+  }
+  return new Date(datum).toLocaleDateString('sr-Latn-RS');
+}

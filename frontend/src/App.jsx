@@ -4,6 +4,7 @@ import api from './api';
 import Zaglavlje from './komponente/Zaglavlje';
 import Pocetna from './stranice/Pocetna';
 import Publikacije from './stranice/Publikacije';
+import Publikacija from './stranice/Publikacija';
 import Prijava from './stranice/Prijava';
 import Registracija from './stranice/Registracija';
 
@@ -37,6 +38,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Pocetna />} />
           <Route path="/publikacije" element={<Publikacije />} />
+          <Route path="/publikacije/:id" element={<Publikacija korisnik={korisnik} />} />
           <Route path="/prijava" element={<Prijava naPrijavu={prijavi} />} />
           <Route path="/registracija" element={<Registracija />} />
         </Routes>
