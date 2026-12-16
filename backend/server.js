@@ -5,6 +5,7 @@ const { sequelize } = require('./modeli');
 const authRute = require('./rute/authRute');
 const tipoviRute = require('./rute/tipoviRute');
 const publikacijeRute = require('./rute/publikacijeRute');
+const istrazivaciRute = require('./rute/istrazivaciRute');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -19,6 +20,7 @@ app.use((req, res, next) => {
 app.use('/api/auth', authRute);
 app.use('/api/tipovi-publikacija', tipoviRute);
 app.use('/api/publikacije', publikacijeRute);
+app.use('/api/istrazivaci', istrazivaciRute);
 
 app.use((req, res) => {
   res.status(404).json({ greska: 'Tražena ruta ne postoji' });
