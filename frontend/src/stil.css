@@ -245,6 +245,15 @@ p {
   color: var(--crvena);
 }
 
+.red-polja {
+  display: flex;
+  gap: 12px;
+}
+
+.red-polja .polje {
+  flex: 1;
+}
+
 /* poruke */
 
 .poruka {
@@ -294,6 +303,13 @@ p {
   gap: 20px;
 }
 
+.naslov-sa-dugmetom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
 .filteri {
   display: flex;
   flex-wrap: wrap;
@@ -305,6 +321,12 @@ p {
   flex: 1;
   min-width: 130px;
   margin-bottom: 0;
+}
+
+.akcije {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 /* stavka u listi publikacija */
@@ -379,6 +401,10 @@ p {
 
 .tabela tbody tr:last-child td {
   border-bottom: none;
+}
+
+.tabela td p {
+  margin: 2px 0 0 0;
 }
 
 .tabela .broj {

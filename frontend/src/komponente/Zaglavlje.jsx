@@ -3,6 +3,8 @@ import Dugme from './Dugme';
 import { naziviUloga } from '../pomocne';
 
 function Zaglavlje({ korisnik, naOdjavu }) {
+  const unosiPublikacije = korisnik && korisnik.uloga !== 'admin';
+
   return (
     <header className="zaglavlje">
       <div className="zaglavlje-sadrzaj">
@@ -15,6 +17,7 @@ function Zaglavlje({ korisnik, naOdjavu }) {
             Početna
           </NavLink>
           <NavLink to="/publikacije">Publikacije</NavLink>
+          {unosiPublikacije && <NavLink to="/moje-publikacije">Moje publikacije</NavLink>}
         </nav>
 
         {korisnik ? (
