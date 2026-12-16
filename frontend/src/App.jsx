@@ -7,6 +7,7 @@ import Pocetna from './stranice/Pocetna';
 import Publikacije from './stranice/Publikacije';
 import Publikacija from './stranice/Publikacija';
 import Istrazivaci from './stranice/Istrazivaci';
+import Profil from './stranice/Profil';
 import Prijava from './stranice/Prijava';
 import Registracija from './stranice/Registracija';
 import MojePublikacije from './stranice/MojePublikacije';
@@ -43,6 +44,7 @@ function App() {
           <Route path="/publikacije" element={<Publikacije />} />
           <Route path="/publikacije/:id" element={<Publikacija korisnik={korisnik} />} />
           <Route path="/istrazivaci" element={<Istrazivaci />} />
+          <Route path="/istrazivaci/:id" element={<Profil />} />
           <Route path="/prijava" element={<Prijava naPrijavu={prijavi} />} />
           <Route path="/registracija" element={<Registracija />} />
           <Route
