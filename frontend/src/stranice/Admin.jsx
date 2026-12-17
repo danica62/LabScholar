@@ -9,7 +9,8 @@ function Admin({ korisnik }) {
   const [izvori, setIzvori] = useState([]);
   const [tipovi, setTipovi] = useState([]);
   const [noviTip, setNoviTip] = useState('');
-  const [greska, setGreska] = useState('');
+  // deo je naziv dela stranice u kom je greška nastala
+  const [greska, setGreska] = useState({ deo: '', tekst: '' });
 
   async function ucitaj() {
     try {
@@ -20,7 +21,7 @@ function Admin({ korisnik }) {
       setIzvori(odgovorIzvori.data);
       setTipovi(odgovorTipovi.data);
     } catch (greskaZahteva) {
-      setGreska(porukaGreske(greskaZahteva));
+      setGreska({ deo: 'stranica', tekst: porukaGreske(greskaZahteva) });
     }
   }
 
@@ -28,52 +29,58 @@ function Admin({ korisnik }) {
     ucitaj();
   }, []);
 
-  // Sve izmene rade isto: pošalju zahtev, pa ponovo učitaju podatke ili prikažu grešku.
-  async function izvrsi(zahtev) {
-    setGreska('');
+  // Sve izmene rade isto: pošalju zahtev, pa ponovo učitaju podatke ili prikažu grešku u svom delu stranice.
+  async function izvrsi(deo, zahtev) {
+    setGreska({ deo: '', tekst: '' });
 
     try {
       await zahtev();
       await ucitaj();
     } catch (greskaZahteva) {
-      setGreska(porukaGreske(greskaZahteva));
+      setGreska({ deo, tekst: porukaGreske(greskaZahteva) });
     }
   }
 
+  // poruka se prikazuje u delu stranice u kom je greška nastala, da se vidi i kada vrh stranice nije na ekranu
+  function porukaZa(deo) {
+    return greska.deo === deo && <p className="poruka poruka-greska">{greska.tekst}</p>;
+  }
+
   function promeniUlogu(id, uloga) {
-    izvrsi(() => api.put('/korisnici/' + id, { uloga }));
+    izvrsi('korisnici', () => api.put('/korisnici/' + id, { uloga }));
   }
 
   function promeniIzvor(izvor) {
-    izvrsi(() => api.put('/izvori/' + izvor.id, { aktivan: !izvor.aktivan }));
+    izvrsi('izvori', () => api.put('/izvori/' + izvor.id, { aktivan: !izvor.aktivan }));
   }
 
   function dodajTip(e) {
     e.preventDefault();
 
     if (!noviTip.trim()) {
-      setGreska('Unesite naziv tipa');
+      setGreska({ deo: 'tipovi', tekst: 'Unesite naziv tipa' });
       return;
     }
 
-    izvrsi(async () => {
+    izvrsi('tipovi', async () => {
       await api.post('/tipovi-publikacija', { naziv: noviTip.trim() });
       setNoviTip('');
     });
   }
 
   function obrisiTip(id) {
-    izvrsi(() => api.delete('/tipovi-publikacija/' + id));
+    izvrsi('tipovi', () => api.delete('/tipovi-publikacija/' + id));
   }
 
   return (
     <div>
       <h1>Administracija</h1>
 
-      {greska && <p className="poruka poruka-greska">{greska}</p>}
+      {porukaZa('stranica')}
 
       <section className="okvir">
         <h2>Korisnici</h2>
+        {porukaZa('korisnici')}
         <table className="tabela tabela-sredina">
           <thead>
             <tr>
@@ -112,6 +119,7 @@ function Admin({ korisnik }) {
         <section className="okvir">
           <h2>Izvori citata</h2>
           <p className="sporedno">Citiranost publikacija se preuzima samo iz uključenih izvora.</p>
+          {porukaZa('izvori')}
           <table className="tabela tabela-sredina">
             <thead>
               <tr>
@@ -150,6 +158,7 @@ function Admin({ korisnik }) {
             <Polje naziv="Novi tip" vrednost={noviTip} naPromenu={setNoviTip} primer="npr. Tehničko rešenje" />
             <Dugme tip="submit">Dodaj</Dugme>
           </form>
+          {porukaZa('tipovi')}
           <table className="tabela tabela-sredina">
             <tbody>
               {tipovi.map((tip) => (
