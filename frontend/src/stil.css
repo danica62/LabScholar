@@ -287,6 +287,15 @@ p {
   background-color: white;
 }
 
+.okvir-zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
 .uzak {
   max-width: 420px;
   margin: 32px auto;
@@ -327,6 +336,35 @@ p {
   display: flex;
   gap: 8px;
   white-space: nowrap;
+}
+
+/* pokazatelji na početnoj stranici */
+
+.statistike {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-kartica {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  border: 1px solid var(--ivica);
+  border-radius: 10px;
+  background-color: white;
+}
+
+.stat-vrednost {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-naziv {
+  font-size: 13px;
+  color: var(--tekst-sporedni);
 }
 
 /* stavka u listi publikacija */
