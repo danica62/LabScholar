@@ -15,12 +15,17 @@ function srediDoi(doi) {
   return sredjen || null;
 }
 
+// Tekst se čuva bez razmaka na početku i kraju, pa unos od samih razmaka važi kao prazan.
+function srediTekst(tekst) {
+  return typeof tekst === 'string' ? tekst.trim() : tekst;
+}
+
 function procitajUnos(telo) {
   return {
-    naslov: telo.naslov,
-    autori: telo.autori,
+    naslov: srediTekst(telo.naslov),
+    autori: srediTekst(telo.autori),
     godina: Number(telo.godina),
-    casopis: telo.casopis,
+    casopis: srediTekst(telo.casopis),
     doi: srediDoi(telo.doi),
     tipId: telo.tipId
   };
