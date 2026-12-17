@@ -21,6 +21,7 @@ function Zaglavlje({ korisnik, naOdjavu }) {
           <NavLink to="/istrazivaci">Istraživači</NavLink>
           {unosiPublikacije && <NavLink to="/moje-publikacije">Moje publikacije</NavLink>}
           {vidiIzvestaj && <NavLink to="/izvestaj">Izveštaj</NavLink>}
+          {korisnik && korisnik.uloga === 'admin' && <NavLink to="/admin">Administracija</NavLink>}
         </nav>
 
         {korisnik ? (

@@ -218,7 +218,8 @@ p {
 }
 
 .polje input,
-.polje select {
+.polje select,
+.tabela select {
   height: 38px;
   padding: 0 10px;
   border: 1px solid #c5cfcb;
@@ -252,6 +253,15 @@ p {
 
 .red-polja .polje {
   flex: 1;
+}
+
+.uz-dugme {
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+.uz-dugme .polje {
+  margin-bottom: 0;
 }
 
 /* poruke */
@@ -417,6 +427,11 @@ p {
   color: var(--zelena-tamna);
 }
 
+.oznaka-siva {
+  background-color: #e9eeec;
+  color: var(--tekst-sporedni);
+}
+
 /* tabele */
 
 .tabela {
@@ -458,6 +473,10 @@ p {
 
 .tabela .datum {
   white-space: nowrap;
+}
+
+.tabela-sredina td {
+  vertical-align: middle;
 }
 
 .tabela-sitna {
