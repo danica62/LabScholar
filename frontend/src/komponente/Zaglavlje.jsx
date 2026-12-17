@@ -4,6 +4,7 @@ import { naziviUloga } from '../pomocne';
 
 function Zaglavlje({ korisnik, naOdjavu }) {
   const unosiPublikacije = korisnik && korisnik.uloga !== 'admin';
+  const vidiIzvestaj = korisnik && korisnik.uloga !== 'istrazivac';
 
   return (
     <header className="zaglavlje">
@@ -19,6 +20,7 @@ function Zaglavlje({ korisnik, naOdjavu }) {
           <NavLink to="/publikacije">Publikacije</NavLink>
           <NavLink to="/istrazivaci">Istraživači</NavLink>
           {unosiPublikacije && <NavLink to="/moje-publikacije">Moje publikacije</NavLink>}
+          {vidiIzvestaj && <NavLink to="/izvestaj">Izveštaj</NavLink>}
         </nav>
 
         {korisnik ? (

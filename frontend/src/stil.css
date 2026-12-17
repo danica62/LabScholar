@@ -441,6 +441,12 @@ p {
   border-bottom: none;
 }
 
+.tabela tfoot td {
+  border-top: 2px solid var(--ivica);
+  border-bottom: none;
+  font-weight: 700;
+}
+
 .tabela td p {
   margin: 2px 0 0 0;
 }

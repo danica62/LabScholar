@@ -11,6 +11,7 @@ import Profil from './stranice/Profil';
 import Prijava from './stranice/Prijava';
 import Registracija from './stranice/Registracija';
 import MojePublikacije from './stranice/MojePublikacije';
+import Izvestaj from './stranice/Izvestaj';
 
 function App() {
   const [korisnik, setKorisnik] = useState(() => JSON.parse(localStorage.getItem('korisnik')));
@@ -52,6 +53,14 @@ function App() {
             element={
               <PotrebnaPrijava korisnik={korisnik} uloge={['istrazivac', 'rukovodilac']}>
                 <MojePublikacije korisnik={korisnik} />
+              </PotrebnaPrijava>
+            }
+          />
+          <Route
+            path="/izvestaj"
+            element={
+              <PotrebnaPrijava korisnik={korisnik} uloge={['rukovodilac', 'admin']}>
+                <Izvestaj />
               </PotrebnaPrijava>
             }
           />
