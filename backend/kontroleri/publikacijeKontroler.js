@@ -27,9 +27,14 @@ function procitajUnos(telo) {
 }
 
 // Vraća tekst greške, ili null ako su podaci ispravni.
-async function proveriUnos(podaci) {
+async function proveriUnos(podaci, idPublikacije) {
   if (!podaci.naslov || !podaci.autori || !podaci.godina || !podaci.tipId) {
     return 'Naslov, autori, godina i tip su obavezni';
+  }
+
+  // kolone naslov, casopis i doi u bazi primaju najviše 255 znakova
+  if (podaci.naslov.length > 255 || (podaci.casopis && podaci.casopis.length > 255)) {
+    return 'Naslov i naziv časopisa mogu imati najviše 255 znakova';
   }
 
   const ovaGodina = new Date().getFullYear();
@@ -42,8 +47,15 @@ async function proveriUnos(podaci) {
     return 'Izabrani tip publikacije ne postoji';
   }
 
-  if (podaci.doi && !/^10\.\d{4,9}\/\S+$/.test(podaci.doi)) {
-    return 'DOI nije u ispravnom obliku (primer: 10.1000/xyz123)';
+  if (podaci.doi) {
+    if (podaci.doi.length > 255 || !/^10\.\d{4,9}\/\S+$/.test(podaci.doi)) {
+      return 'DOI nije u ispravnom obliku (primer: 10.1000/xyz123)';
+    }
+
+    const saIstimDoi = await Publikacija.findOne({ where: { doi: podaci.doi } });
+    if (saIstimDoi && saIstimDoi.id !== idPublikacije) {
+      return 'Publikacija sa ovim DOI je već uneta';
+    }
   }
 
   return null;
@@ -118,7 +130,7 @@ async function izmeni(req, res) {
 
   const podaci = procitajUnos(req.body);
 
-  const greska = await proveriUnos(podaci);
+  const greska = await proveriUnos(podaci, publikacija.id);
   if (greska) {
     return res.status(400).json({ greska });
   }
