@@ -3,7 +3,9 @@ const cors = require('cors');
 const { sequelize } = require('./modeli');
 
 const authRute = require('./rute/authRute');
+const korisniciRute = require('./rute/korisniciRute');
 const tipoviRute = require('./rute/tipoviRute');
+const izvoriRute = require('./rute/izvoriRute');
 const publikacijeRute = require('./rute/publikacijeRute');
 const istrazivaciRute = require('./rute/istrazivaciRute');
 const izvestajiRute = require('./rute/izvestajiRute');
@@ -19,7 +21,9 @@ app.use((req, res, next) => {
 });
 
 app.use('/api/auth', authRute);
+app.use('/api/korisnici', korisniciRute);
 app.use('/api/tipovi-publikacija', tipoviRute);
+app.use('/api/izvori', izvoriRute);
 app.use('/api/publikacije', publikacijeRute);
 app.use('/api/istrazivaci', istrazivaciRute);
 app.use('/api/izvestaji', izvestajiRute);
