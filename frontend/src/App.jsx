@@ -13,6 +13,7 @@ import Registracija from './stranice/Registracija';
 import MojePublikacije from './stranice/MojePublikacije';
 import Izvestaj from './stranice/Izvestaj';
 import Admin from './stranice/Admin';
+import NemaStranice from './stranice/NemaStranice';
 
 function App() {
   const [korisnik, setKorisnik] = useState(() => JSON.parse(localStorage.getItem('korisnik')));
@@ -73,6 +74,7 @@ function App() {
               </PotrebnaPrijava>
             }
           />
+          <Route path="*" element={<NemaStranice />} />
         </Routes>
       </main>
     </>

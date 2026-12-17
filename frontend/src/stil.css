@@ -639,3 +639,32 @@ p {
   color: var(--tekst-sporedni);
   cursor: pointer;
 }
+
+/* manji ekrani */
+
+@media (max-width: 800px) {
+  .meni {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .meni a {
+    padding: 6px 0 9px 0;
+  }
+
+  .nalog {
+    margin-left: auto;
+  }
+
+  .dve-kolone {
+    grid-template-columns: 1fr;
+  }
+
+  .statistike {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .okvir {
+    overflow-x: auto;
+  }
+}
